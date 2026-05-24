@@ -1,0 +1,41 @@
+# =============================================
+# Apache access log - mixed traffic sample
+# =============================================
+# Normal traffic (benign)
+192.168.1.100 - - [04/May/2026:09:30:15 +0000] "GET /index.html HTTP/1.1" 200 5321 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+192.168.1.100 - - [04/May/2026:09:30:18 +0000] "GET /css/style.css HTTP/1.1" 200 1200 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+192.168.1.100 - - [04/May/2026:09:30:20 +0000] "GET /js/app.js HTTP/1.1" 200 3400 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+192.168.1.100 - - [04/May/2026:09:30:25 +0000] "POST /contact HTTP/1.1" 302 240 "http://example.com/contact" "Mozilla/5.0"
+
+# Attack: SQL injection
+192.168.1.200 - - [04/May/2026:09:35:10 +0000] "GET /products?id=1'+OR+'1'='1 HTTP/1.1" 200 4523 "-" "sqlmap/1.6"
+192.168.1.200 - - [04/May/2026:09:35:11 +0000] 
+"GET /products?id=1 UNION SELECT NULL,username,password FROM users-- HTTP/1.1" 200 3200
+
+# Attack: XSS probe
+203.0.113.50 - - [04/May/2026:09:40:05 +0000] "GET /search?q=<script>alert('xss')</script> HTTP/1.1" 200 2120 "-" "Mozilla/5.0"
+
+# Normal login (not an attack, but triggers access control markers)
+10.0.0.50 - - [04/May/2026:09:45:00 +0000] "POST /admin/login HTTP/1.1" 200 1540 "http://example.com" "Mozilla/5.0"
+
+# Broken line test (continuation starts here)
+192.168.1.50 - - [04/May/2026:09:50:30 +0000] 
+"GET /../../../../etc/passwd HTTP/1.1" 404 721
+
+# Normal 404 (not an attack)
+198.51.100.10 - - [04/May/2026:10:00:00 +0000] "GET /some-random-page.php HTTP/1.1" 404 512 "-" "curl/7.68"
+
+# Command injection
+203.0.113.45 - - [04/May/2026:10:05:22 +0000] "GET /?cmd=whoami HTTP/1.1" 200 1200 "-" "nikto/2.1"
+
+# Sensitive file probe (.env)
+203.0.113.50 - - [04/May/2026:10:10:55 +0000] "GET /.env HTTP/1.1" 200 1800 "-" "python-requests/2.25"
+
+# Path traversal via upload
+192.168.1.20 - - [04/May/2026:10:15:44 +0000] "GET /upload.php?file=../../../shell.php HTTP/1.1" 403 900
+
+# Normal image request
+192.168.1.100 - - [04/May/2026:10:20:00 +0000] "GET /images/logo.png HTTP/1.1" 200 8400 "http://example.com/home" "Mozilla/5.0"
+
+# SSRF attempt
+10.0.0.99 - - [04/May/2026:10:25:00 +0000] "GET /proxy?url=http://169.254.169.254/latest/meta-data/ HTTP/1.1" 200 450

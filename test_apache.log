@@ -1,0 +1,26 @@
+10.0.0.5 - - [20/May/2026:10:15:00 +0000] "GET /api/users?id=1'+OR+'1'%3D'1 HTTP/1.1" 200 540 "http://example.com/" "Mozilla/5.0"
+10.0.0.5 - - [20/May/2026:10:15:01 +0000] "POST /api/login HTTP/1.1" 200 320 "-" "Mozilla/5.0" |BODY:username=admin%27+OR+%271%27%3D%271&password=test
+10.0.0.5 - - [20/May/2026:10:15:02 +0000] "GET /api/search?q=<script>alert(1)</script> HTTP/1.1" 200 230 "-" "Mozilla/5.0"
+10.0.0.5 - - [20/May/2026:10:15:03 +0000] "POST /api/feedback HTTP/1.1" 200 280 "-" "Mozilla/5.0" |BODY:message=%3Cscript%3Ealert(1)%3C%2Fscript%3E
+10.0.0.5 - - [20/May/2026:10:15:04 +0000] "GET /api/admin HTTP/1.1" 200 120 "-" "Mozilla/5.0<script>alert(1)</script>"
+10.0.0.5 - - [20/May/2026:10:15:05 +0000] "GET /api/redirect HTTP/1.1" 302 0 "http://evil.com/?id=1%27+OR+%271%27%3D%271" "Mozilla/5.0"
+10.0.0.10 - - [20/May/2026:10:16:00 +0000] "POST /api/exec HTTP/1.1" 200 1200 "-" "Mozilla/5.0" |BODY:cmd=cat+/etc/passwd&host=localhost |HDR_X-Forwarded-For:%3Cscript%3Ealert(1)%3C%2Fscript%3E
+10.0.0.10 - - [20/May/2026:10:16:01 +0000] "GET /api/profile HTTP/1.1" 200 120 "-" "python-requests/2.31" |HDR_Cookie:user_id=1%27+OR+%271%27%3D%271
+10.0.0.10 - - [20/May/2026:10:16:02 +0000] "POST /api/payment HTTP/1.1" 200 560 "-" "Mozilla/5.0" |BODY:product_id=1&quantity=99999&price=0.01
+10.0.0.15 - - [20/May/2026:10:17:00 +0000] "POST /api/update HTTP/1.1" 403 25 "-" "Mozilla/5.0" |BODY:role=admin&user_id=1
+10.0.0.15 - - [20/May/2026:10:17:01 +0000] "GET /api/upload?file=../../../etc/shadow HTTP/1.1" 200 980 "-" "Mozilla/5.0"
+10.0.0.15 - - [20/May/2026:10:17:02 +0000] "POST /api/convert HTTP/1.1" 200 450 "-" "Mozilla/5.0" |BODY:xml=%3C!ENTITY+file+SYSTEM+%22file:///etc/passwd%22%3E%3Cfoo%3E%26file%3B%3C/foo%3E
+10.0.0.15 - - [20/May/2026:10:17:03 +0000] "GET /api/status HTTP/1.1" 200 100 "-" "Mozilla/5.0" |HDR_X-Custom-Header:;cat+/etc/passwd;id
+10.0.0.15 - - [20/May/2026:10:17:04 +0000] "PUT /api/users/1 HTTP/1.1" 200 450 "-" "Mozilla/5.0" |BODY:role=admin&isadmin=true
+10.0.0.20 - - [20/May/2026:10:18:00 +0000] "POST /api/data HTTP/1.1" 200 340 "-" "Mozilla/5.0" |BODY:input=${7*7}
+10.0.0.20 - - [20/May/2026:10:18:01 +0000] "POST /api/render HTTP/1.1" 200 45 "-" "Mozilla/5.0" |BODY:template={{7*7}}
+10.0.0.20 - - [20/May/2026:10:18:02 +0000] "GET /api/.env HTTP/1.1" 200 1800 "-" "Mozilla/5.0"
+10.0.0.20 - - [20/May/2026:10:18:03 +0000] "POST /api/process HTTP/1.1" 500 12 "-" "Mozilla/5.0" |BODY:data=rO0ABXNyABpodWRzb24ucmVhZC5TdHVkeUNvdXJzZQAAAAAAAAABAgABTAADb2Jq
+10.0.0.25 - - [20/May/2026:10:19:00 +0000] "GET /api/search?q=cat+/etc/passwd HTTP/1.1" 200 230 "-" "Mozilla/5.0"
+10.0.0.25 - - [20/May/2026:10:19:01 +0000] "PATCH /api/profile HTTP/1.1" 200 120 "-" "Mozilla/5.0" |BODY:isadmin=true&debug_user=admin
+10.0.0.25 - - [20/May/2026:10:19:02 +0000] "POST /api/save HTTP/1.1" 200 120 "-" "Mozilla/5.0" |BODY:__proto__[admin]=true&name=test
+10.0.0.25 - - [20/May/2026:10:19:03 +0000] "POST /api/update HTTP/1.1" 200 45 "-" "Mozilla/5.0" |BODY:constructor[prototype][isAdmin]=true
+10.0.0.25 - - [20/May/2026:10:19:04 +0000] "GET /api/register HTTP/1.1" 200 120 "http://example.com/" "Mozilla/5.0" |HDR_Authorization:Basic YWRtaW46cGFzc3dvcmQ= |HDR_X-Real-IP:127.0.0.1
+192.168.1.1 - - [20/May/2026:10:20:00 +0000] "GET / HTTP/1.1" 200 5320 "-" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+192.168.1.1 - - [20/May/2026:10:20:01 +0000] "GET /css/style.css HTTP/1.1" 200 1240 "http://example.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+192.168.1.1 - - [20/May/2026:10:20:02 +0000] "GET /js/app.js HTTP/1.1" 200 8430 "http://example.com/" "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
